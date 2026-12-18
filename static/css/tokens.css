@@ -1,0 +1,46 @@
+/* tokens.css · as decisões de design da Doce Lia (cores, fontes, espaços, formas)
+   Fonte única: o site (ds.css) e o admin (admin.css) leem daqui. */
+
+/* ---------- 1. Tokens: as decisões de design ---------- */
+:root {
+  /* cores */
+  --cor-principal: #426F86;        /* azul porcelana: cabeçalho, títulos e ação principal */
+  --cor-principal-escura: #2F5568; /* azul profundo: estado de foco e hover */
+  --cor-destaque: #E5A77D;         /* pêssego: detalhes quentes da confeitaria */
+  --cor-azul-claro: #BFE3EF;
+  --cor-fundo: #F1F8FB;            /* azul névoa: fundo das páginas */
+  --cor-superficie: #FFFFFF;       /* branco: cartões e formulários */
+  --cor-texto: #263740;            /* azul carvão: texto */
+  --cor-texto-suave: #637782;      /* texto de apoio */
+  --cor-borda: #D8E6EC;            /* linhas e bordas */
+  --cor-sucesso: #47745B;
+  --cor-erro: #B43D42;
+
+  /* tipografia */
+  --fonte-titulo: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --fonte-texto: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --texto-p: 0.9rem;
+  --texto-m: 1rem;
+  --texto-g: 1.25rem;
+  --titulo-m: 1.75rem;
+  --titulo-g: 2.5rem;
+
+  /* espaços (sempre múltiplos de 4px) */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-12: 48px;
+
+  /* formas */
+  --raio: 8px;
+  --raio-pilula: 999px;
+  --sombra: 0 8px 24px rgba(38, 55, 64, 0.07);
+  --sombra-flutuante: 0 16px 36px -14px rgba(38, 55, 64, 0.28), 0 3px 10px rgba(38, 55, 64, 0.08); /* o que flutua sobre a página: toast */
+  --largura-max: 1160px;
+  --cor-veu: rgba(38, 55, 64, 0.42);   /* fundo escurecido atrás do modal */
+  --tamanho-flutuante: 52px;         /* botão redondo que flutua no canto (carrinho) */
+  --largura-modal: 360px;
+}

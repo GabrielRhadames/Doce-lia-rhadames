@@ -1,0 +1,53 @@
+{# Ajuda: guia do professor E20 #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Doce Lia · Doces artesanais{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/ds.css' %}">
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+    <script src="{% static 'js/toast.js' %}" defer></script>
+    <script src="{% static 'js/mascaras.js' %}" defer></script>
+  </head>
+  <body>
+    {% include "partials/_navbar.html" %}
+    <main>
+      {% if messages %}
+        <div class="container mensagens" data-mensagens-toast>
+          {% for mensagem in messages %}
+            <div class="alerta alerta--{{ mensagem.tags }}">{{ mensagem }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block conteudo %}{% endblock %}
+    </main>
+    {% include "partials/_footer.html" %}
+    {% include "partials/_carrinho_flutuante.html" %}
+    {% if not request.COOKIES.aviso_cookies %}
+      <aside class="aviso-cookies" aria-label="Aviso de cookies">
+        <div class="container aviso-cookies__conteudo">
+          <div class="aviso-cookies__texto">
+            <h2>Suas preferências</h2>
+            <p>Um cookie essencial protege os formulários. Com sua autorização, lembramos preferências de encomenda, nunca dados pessoais.</p>
+            <details class="aviso-cookies__detalhes">
+              <summary>Leia como suas preferências são usadas</summary>
+              <p>O <strong>csrftoken</strong> protege os formulários e o site não funciona sem ele. Se você aceitar, guardamos as escolhas da última encomenda: forma (entrega ou retirada), zona, produto, tamanho do bolo e categoria vista no cardápio. Nome, telefone, endereço e sabor nunca vão para cookie. Recusar apaga essas escolhas.</p>
+            </details>
+          </div>
+          <form method="post" action="{% url 'responder_cookies' %}" class="aviso-cookies__botoes">
+            {% csrf_token %}
+            <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+            <button class="btn" name="resposta" value="sim">Aceitar</button>
+            <button class="btn" name="resposta" value="nao">Recusar</button>
+          </form>
+        </div>
+      </aside>
+    {% endif %}
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

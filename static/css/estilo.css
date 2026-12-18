@@ -1,0 +1,98 @@
+/* Ajuda: ninguém */
+/* estilo.css · o toque da sua agência
+   O Design System (ds.css) carrega primeiro; este arquivo vem depois e pode sobrescrever.
+   Cole aqui o CSS da sua página da UC2, ou mude as cores do :root para as da sua agência. Exemplo:
+
+:root {
+  --cor-principal: #5B2A86;
+  --cor-destaque: #FFB703;
+}
+*/
+
+/* Encontro 17 · espaço das mensagens (sucesso e erro) que aparecem no topo da página */
+.mensagens { padding-top: var(--esp-6); }
+.mensagens .alerta { margin-bottom: var(--esp-2); }
+
+/* Encontro 18 · o {{ form.as_p }} escreve cada campo num <p>, sem a classe .campo do ds.css */
+.form p { margin-bottom: var(--esp-4); }
+.form p > label { display: block; font-weight: 700; margin-bottom: var(--esp-1); }
+.form p > input:not([type="checkbox"]), .form p > select, .form .campo-cadastro > input:not([type="checkbox"]), .form .campo-cadastro > select { width: 100%; padding: var(--esp-3); border: 2px solid var(--cor-borda);
+  border-radius: calc(var(--raio) - 4px); font: inherit; background: var(--cor-superficie); color: var(--cor-texto); }
+.form p > input[type="checkbox"] + .helptext, .form .helptext { display: block; font-size: var(--texto-p); color: var(--cor-texto-suave); }
+.form p:has(> input[type="checkbox"]) > label { display: inline; margin-right: var(--esp-2); }
+.form .campo-cadastro { margin-bottom: var(--esp-4); }
+.form .campo-cadastro > label { display: block; margin-bottom: var(--esp-1); font-weight: 700; }
+.campo-cadastro--senha { margin-bottom: var(--esp-6); }
+.requisitos-senha { display: grid; gap: var(--esp-2); margin: var(--esp-3) 0 0; padding: 0; list-style: none; }
+.requisito-senha { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--esp-2); min-width: 0; color: var(--cor-erro); font-size: var(--texto-p); }
+.requisito-senha__status { font-size: 0.78rem; font-weight: 700; }
+.requisito-senha[data-estado="atendido"] { color: var(--cor-sucesso); }
+.requisito-senha[data-estado="servidor"] { color: var(--cor-texto-suave); }
+.requisito-senha__ajuda { display: inline-grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 1px solid currentColor; border-radius: 50%; color: inherit; background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+.requisito-senha[data-estado="atendido"] .requisito-senha__ajuda { display: none; }
+.requisito-senha__ajuda:focus-visible { outline: 3px solid var(--cor-azul-claro); outline-offset: 2px; }
+.requisito-senha__popup { width: min(280px, calc(100vw - 32px)); margin: auto; padding: var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio); color: var(--cor-texto); background: var(--cor-superficie); box-shadow: var(--sombra-flutuante); font: inherit; }
+.requisito-senha__popup::backdrop { background: var(--cor-veu); }
+
+/* Encontro 19 · aviso de cookies fixo no pé da página; fica abaixo do toast (z-index 1000) para não esconder a mensagem */
+.aviso-cookies { position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 900; width: min(380px, calc(100vw - 2 * var(--esp-4))); max-height: min(80vh, 620px); overflow-y: auto;
+  border: 1px solid var(--cor-borda); border-top: 5px solid var(--cor-principal); border-radius: var(--raio); background: var(--cor-superficie); box-shadow: var(--sombra-flutuante); }
+.aviso-cookies__conteudo { display: grid; gap: var(--esp-4); padding: var(--esp-6); }
+.aviso-cookies__texto { min-width: 0; flex: 1; }
+.aviso-cookies__conteudo p { margin-bottom: var(--esp-1); font-size: var(--texto-p); }
+.aviso-cookies__detalhes summary { width: fit-content; color: var(--cor-principal); font-size: var(--texto-p); font-weight: 700; cursor: pointer; }
+.aviso-cookies__detalhes p { margin-top: var(--esp-2); }
+.aviso-cookies__botoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-2); }
+@media (max-width: 480px) {
+  .aviso-cookies { right: var(--esp-3); bottom: var(--esp-3); width: calc(100vw - 2 * var(--esp-3)); }
+  .aviso-cookies__conteudo { padding: var(--esp-4); }
+}
+
+/* Encontro 20 · botão Adicionar ao carrinho no cartão do cardápio e espaço do Esvaziar na página do carrinho */
+.cartao__carrinho { display: flex; align-items: flex-end; gap: var(--esp-2); flex-wrap: wrap; margin-top: var(--esp-3); }
+.cartao__carrinho label { display: flex; flex-direction: column; gap: var(--esp-1); font-weight: 700; font-size: var(--texto-p); }
+.cartao__carrinho input { width: 5.5em; padding: var(--esp-2); border: 2px solid var(--cor-borda); border-radius: calc(var(--raio) - 4px);
+  font: inherit; background: var(--cor-superficie); color: var(--cor-texto); }
+.carrinho__esvaziar { margin-bottom: var(--esp-6); }
+
+.hero .selo { margin-bottom: var(--esp-3); }
+.hero .btn--secundario { margin-left: 0; }
+.cartao__carrinho { margin-top: var(--esp-4); }
+.cartao__carrinho .btn { flex: 1; }
+.filtros a { border-width: 1px; border-color: var(--cor-borda); color: var(--cor-texto); background: var(--cor-superficie); }
+.filtros a:hover, .filtros a.ativo { border-color: var(--cor-principal); background: var(--cor-principal); color: #fff; }
+.filtros a { border-radius: 5px; }
+
+.busca-cardapio { display: flex; align-items: end; gap: var(--esp-3); max-width: 680px; margin: var(--esp-6) 0; }
+.busca-cardapio__campo { flex: 1; min-width: 0; }
+.busca-cardapio__campo label { display: block; margin-bottom: var(--esp-1); font-weight: 700; }
+.busca-cardapio__campo input { width: 100%; min-height: 44px; padding: var(--esp-2) var(--esp-3); border: 1px solid var(--cor-borda); border-radius: 5px; background: var(--cor-superficie); color: var(--cor-texto); font: inherit; }
+.busca-cardapio__campo input:focus { outline: 3px solid var(--cor-azul-claro); border-color: var(--cor-principal); }
+.busca-cardapio__limpar { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 480px) {
+  .busca-cardapio { align-items: stretch; flex-direction: column; }
+  .busca-cardapio__limpar { width: 100%; }
+  .cartao__carrinho { gap: var(--esp-3); }
+  .requisito-senha { grid-template-columns: minmax(0, 1fr) auto; }
+  .requisito-senha__status { grid-column: 1; grid-row: 2; }
+  .requisito-senha__ajuda { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.campo-encomenda { display: grid; gap: var(--esp-1); margin-bottom: var(--esp-4); }
+.form .campo-encomenda > label { display: block; margin-bottom: var(--esp-1); font-weight: 700; }
+.form .campo-encomenda > input:not([type="checkbox"]), .form .campo-encomenda > select, .form .campo-encomenda > textarea { width: 100%; min-height: 44px; padding: var(--esp-3); border: 2px solid var(--cor-borda); border-radius: 5px; background: var(--cor-superficie); color: var(--cor-texto); font: inherit; }
+.campo-encomenda[data-estado="invalido"] > label { color: var(--cor-erro); }
+.campo-encomenda[data-estado="invalido"] > input:not([type="checkbox"]), .campo-encomenda[data-estado="invalido"] > select { border-color: var(--cor-erro); }
+.campo-encomenda__estado { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); min-height: 32px; color: var(--cor-erro); font-size: var(--texto-p); }
+.campo-encomenda[data-estado="atendido"] .campo-encomenda__estado { color: var(--cor-sucesso); }
+.campo-encomenda[data-estado="condicional"] .campo-encomenda__estado, .campo-encomenda[data-estado="conferir"] .campo-encomenda__estado { color: var(--cor-texto-suave); }
+.campo-encomenda__ajuda { display: inline-grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid currentColor; border-radius: 50%; color: inherit; background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+.campo-encomenda[data-estado="atendido"] .campo-encomenda__ajuda, .campo-encomenda[data-estado="condicional"] .campo-encomenda__ajuda { display: none; }
+.campo-encomenda__ajuda:focus-visible { outline: 3px solid var(--cor-azul-claro); outline-offset: 2px; }
+.campo-encomenda__popup { width: min(300px, calc(100vw - 32px)); margin: auto; padding: var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio); color: var(--cor-texto); background: var(--cor-superficie); box-shadow: var(--sombra-flutuante); font: inherit; }
+.campo-encomenda__popup::backdrop { background: var(--cor-veu); }

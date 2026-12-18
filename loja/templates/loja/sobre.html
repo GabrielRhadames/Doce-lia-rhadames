@@ -1,0 +1,22 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Sobre · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="hero sobre">
+    <div class="container">
+      <div class="pilha">
+        <span class="selo">Uma história de família</span>
+        <h1>Um lugar a mais à mesa</h1>
+        <p>Na história da Doce Lia, tudo começa com um caderno de receitas que vivia coberto de farinha e com a mesa da cozinha sempre pronta para receber mais alguém.</p>
+        <p>Lia começou fazendo bolos para os encontros de família. Vieram os potes para adoçar a tarde, os bolos de festa para celebrar grandes dias e, quando junho chegava, o cheiro de milho, canjica e paçoca pela casa.</p>
+        <p>Cada fornada segue o mesmo ritual: preparo cuidadoso, receitas acolhedoras e um doce feito para compartilhar.</p>
+        <p class="suave sobre__nota">Esta é uma história fictícia criada para o projeto didático Doce Lia.</p>
+        <p class="hero__acoes"><a class="btn" href="{% url 'cardapio' %}">Conhecer o cardápio</a><a class="btn btn--secundario" href="{% url 'encomenda' %}">Fazer uma encomenda</a></p>
+      </div>
+      <img src="{% static 'img/foto-bolo-morango.jpg' %}" alt="Bolo artesanal decorado com frutas em uma mesa iluminada">
+    </div>
+</section>
+{% endblock %}

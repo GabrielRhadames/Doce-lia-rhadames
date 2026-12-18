@@ -1,0 +1,64 @@
+{# Ajuda: guia do professor E21 #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Criar conta · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <form method="post" class="form cartao" style="margin: 0 auto;">
+      <h1>Criar conta</h1>
+      <p class="suave">Com a conta, a encomenda já vem com seu nome, telefone e endereço. Para comprar, a conta não é obrigatória.</p>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for campo in form %}
+        <div class="campo-cadastro{% if campo.name == 'password1' %} campo-cadastro--senha{% endif %}">
+          {{ campo.label_tag }}
+          {{ campo }}
+          {% if campo.name == "password1" %}
+            <ul id="id_password1_helptext" class="requisitos-senha" aria-label="Requisitos da senha"
+                data-requisitos-senha data-minimo="{{ form.minimo_senha }}"
+                data-reprovadas="{{ form.regras_senha_reprovadas|join:',' }}">
+              <li class="requisito-senha" data-regra-senha="similaridade" data-estado="pendente">
+                <span>Diferente do usuário, nome e e-mail</span><span class="requisito-senha__status" aria-hidden="true">Falta</span>
+                <button class="requisito-senha__ajuda" type="button" popovertarget="ajuda-senha-similaridade" aria-label="Ajuda: dados pessoais">?</button>
+                <span id="ajuda-senha-similaridade" class="requisito-senha__popup" popover role="note">Evite usar seu nome, usuário ou e-mail, mesmo que parcialmente.</span>
+              </li>
+              <li class="requisito-senha" data-regra-senha="comprimento" data-estado="pendente">
+                <span>Pelo menos {{ form.minimo_senha }} caracteres</span><span class="requisito-senha__status" aria-hidden="true">Falta</span>
+                <button class="requisito-senha__ajuda" type="button" popovertarget="ajuda-senha-comprimento" aria-label="Ajuda: tamanho da senha">?</button>
+                <span id="ajuda-senha-comprimento" class="requisito-senha__popup" popover role="note">Use no mínimo {{ form.minimo_senha }} caracteres. Espaços também contam.</span>
+              </li>
+              <li class="requisito-senha" data-regra-senha="comum" data-estado="servidor">
+                <span>Não usar uma senha comum</span><span class="requisito-senha__status" aria-hidden="true">Confere ao enviar</span>
+                <button class="requisito-senha__ajuda" type="button" popovertarget="ajuda-senha-comum" aria-label="Ajuda: senha comum">?</button>
+                <span id="ajuda-senha-comum" class="requisito-senha__popup" popover role="note">A lista completa é conferida com segurança ao criar a conta. A senha não é enviada enquanto você digita.</span>
+              </li>
+              <li class="requisito-senha" data-regra-senha="numerica" data-estado="pendente">
+                <span>Não pode conter somente números</span><span class="requisito-senha__status" aria-hidden="true">Falta</span>
+                <button class="requisito-senha__ajuda" type="button" popovertarget="ajuda-senha-numerica" aria-label="Ajuda: senha numérica">?</button>
+                <span id="ajuda-senha-numerica" class="requisito-senha__popup" popover role="note">Misture letras, espaços ou símbolos. Uma senha só com números não é aceita.</span>
+              </li>
+              <li class="requisito-senha" data-regra-senha="confirmacao" data-estado="pendente">
+                <span>As duas senhas devem ser iguais</span><span class="requisito-senha__status" aria-hidden="true">Falta</span>
+                <button class="requisito-senha__ajuda" type="button" popovertarget="ajuda-senha-confirmacao" aria-label="Ajuda: confirmação da senha">?</button>
+                <span id="ajuda-senha-confirmacao" class="requisito-senha__popup" popover role="note">Digite a mesma senha nos dois campos.</span>
+              </li>
+            </ul>
+          {% elif campo.help_text %}
+            <span class="helptext">{{ campo.help_text }}</span>
+          {% endif %}
+          {{ campo.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Criar conta</button>
+      <p class="suave">Já tem conta? <a href="{% url 'login' %}">Entre</a>.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/senha.js' %}" defer></script>
+{% endblock %}

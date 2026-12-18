@@ -1,0 +1,8 @@
+{% for campo in form %}
+  {% include "partials/_campo_encomenda.html" with campo=campo %}
+{% endfor %}
+{% if item %}
+  {% for campo in item %}
+    {% include "partials/_campo_encomenda.html" with campo=campo %}
+  {% endfor %}
+{% endif %}

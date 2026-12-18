@@ -1,0 +1,24 @@
+<div class="campo-encomenda" data-campo-encomenda="{{ campo.name }}" data-erro-servidor="{% if campo.errors %}sim{% else %}nao{% endif %}">
+  {{ campo.label_tag }}
+  {{ campo }}
+  {% if campo.help_text %}<span class="helptext">{{ campo.help_text }}</span>{% endif %}
+  {{ campo.errors }}
+  {% if campo.name != "sem_lactose" and campo.name != "sabor" %}
+    <div class="campo-encomenda__estado" data-estado="invalido">
+      <span data-estado-texto role="status" aria-live="polite">Falta preencher</span>
+      <button class="campo-encomenda__ajuda" type="button" popovertarget="ajuda-encomenda-{{ campo.name }}" aria-label="Ajuda: {{ campo.label }}">?</button>
+      <span id="ajuda-encomenda-{{ campo.name }}" class="campo-encomenda__popup" popover role="note">
+        {% if campo.name == "nome" %}Informe seu nome para identificarmos sua encomenda.
+        {% elif campo.name == "telefone" %}Informe um telefone com DDD e 10 ou 11 dígitos.
+        {% elif campo.name == "data_entrega" %}Escolha uma data. A antecedência mínima, a época do produto e a disponibilidade são confirmadas no envio.
+        {% elif campo.name == "forma" %}Escolha se prefere receber em casa ou retirar.
+        {% elif campo.name == "zona" %}Para entrega, selecione a zona. Na retirada, este campo não é necessário.
+        {% elif campo.name == "endereco" %}Para entrega, informe rua, número e complemento. Na retirada, este campo não é necessário.
+        {% elif campo.name == "produto" %}Escolha o produto que deseja encomendar.
+        {% elif campo.name == "quantidade" %}Informe uma quantidade entre 1 e 50.
+        {% elif campo.name == "kg" %}Para bolo de festa, escolha 1, 1,5, 2 ou 3 kg.
+        {% endif %}
+      </span>
+    </div>
+  {% endif %}
+</div>
